@@ -23,82 +23,72 @@ TagStudio-MUSE（简称 MUSE）是一款免费、开源的本地文件管理与�
 
 目标系统为 Windows 10 和 Windows 11 x64。主要验收环境为 Windows 11 x64，Windows 10、跨设备、移动磁盘、网络文件系统及大型资料库仍需按实际环境验证。
 
-## 软件预览
+## 主界面
 
-四种主题展示同一份演示资料库。点击图片可查看原图。
+在左侧浏览文件，选中一项就能在右侧查看预览、文件属性和标签。下图及后续示例均来自 v1.7.7 的「简约黑」主题，使用自制插画和视频演示。
 
-| 简约黑 | 少女漫画风 1 |
-| :---: | :---: |
-| [![简约黑主题下的文件网格与标签详情](docs/screenshots/theme-minimal-black.png)](docs/screenshots/theme-minimal-black.png) | [![少女漫画风 1 主题下的文件网格与标签详情](docs/screenshots/theme-shoujo-1.png)](docs/screenshots/theme-shoujo-1.png) |
-| **少女漫画风 2** | **经典** |
-| [![少女漫画风 2 主题下的文件网格与标签详情](docs/screenshots/theme-shoujo-2.png)](docs/screenshots/theme-shoujo-2.png) | [![经典主题下的文件网格与标签详情](docs/screenshots/theme-classic.png)](docs/screenshots/theme-classic.png) |
+![山海图集中的文件网格、收藏与归档徽标、详情及标签](docs/screenshots/theme-minimal-black.png)
 
 ## 功能与改进
 
 MUSE 沿用 TagStudio 的资料库、条目、标签和字段，在此基础上扩展搜索、预览和 Windows 便携管理。各版本的变化见[更新记录](docs/changelog.md)。
 
-### 文件搜索与标签管理
+### 搜索与快捷标签
 
 - **文件名与后缀**支持逐字符模糊匹配。开启精准搜索后，输入的字符须按原顺序连续出现。
 - **标签搜索**默认匹配任一条件。开启精准搜索后，结果须满足全部条件，优先显示标签集合完全一致的文件。
-- 快捷标签按英文字母和中文拼音排列。可批量管理标签，也可从文件夹递归为符合规则的已收录文件追加标签。
+- 快捷标签按英文字母和中文拼音排列。点击「海岸」，就能找到带有这个标签的图片和视频，即使文件名中没有这两个字。
 - 可按相关度、修改日期、创建日期、类型或大小排序，使用分页或无限滚动浏览。
 
-![用快捷标签查找海岸插画，搜索结果高亮命中的标签](docs/screenshots/search-and-tags.png)
+![点击快捷标签「海岸」，网格高亮显示命中的标签](docs/screenshots/search-and-tags.png)
 
-### 收藏、归档和新文件
+### 标签管理
 
-收藏、归档与新文件使用独立状态筛选，可按规则组合使用。新文件管理器保留集合、加入时间和处理记录，重启后仍可继续整理。可将单个或多个文件标记为已处理。
+给「海岸」添加缩写、别名和上级标签，把不同的叫法归到一起。可以批量增删标签，也可从文件夹递归为符合名单规则的已收录文件追加标签。
+
+<img src="docs/screenshots/tag-management.png" width="620" alt="编辑海岸标签，设置别名海滨和海边、缩写及上级标签风景插画" />
+
+### 收藏、归档与新文件
+
+星标表示收藏，红色归档盒表示归档。这些状态和新文件记录独立于普通标签，可按规则组合筛选。新文件管理器会保留集合、加入时间和处理记录，重启后仍可继续整理。可单独标记已处理，也可一次清除当前筛选结果的新文件状态。
+
+![仅查看 12 个新文件，保留收藏和归档徽标及批量处理入口](docs/screenshots/new-files.png)
 
 ### 黑白名单与目录监听
 
-按后缀和文件夹路径设置名单，文件夹规则覆盖子目录。切换名单时保留已收录条目的管理数据，可按需清理被排除条目的缩略图缓存。开启实时监听后，MUSE 会跟踪文件及子目录变化，并在能可靠识别移动或重命名时尽量保留标签和封面。
+按后缀或文件夹设置规则，文件夹规则覆盖子目录。切换名单时保留已收录条目的管理数据，可按需清理被排除条目的缩略图缓存。开启实时监听后，MUSE 会跟踪文件及子目录变化，在能可靠识别移动或重命名时尽量保留标签和封面。
 
-<details>
-<summary>查看新文件筛选与黑白名单</summary>
+<img src="docs/screenshots/blacklist-whitelist.png" width="720" alt="黑名单排除临时导出目录，右侧预设白名单后缀和插画精选目录" />
 
-![筛选出资料库中的 12 个新文件](docs/screenshots/new-files.png)
+### 自定义封面
 
-![按文件后缀与文件夹管理黑白名单](docs/screenshots/blacklist-whitelist.png)
+为压缩包、模型、软件等条目选择封面，裁切后另存方形 WebP。网格与详情共用构图，优先显示自定义封面，原图保持不变。
 
-</details>
+<img src="docs/screenshots/custom-cover.png" width="720" alt="裁切海上月升插画并实时预览方形封面" />
 
-### 界面、封面与文件图标
+### 自定义文件图标
 
-可切换简体中文和英文，自定义字体、主题与图标。文件图标可采用 Windows 关联图标或按后缀指定图标，支持多种裁切比例。压缩包、模型和软件等条目可以单独设置封面。裁切后另存方形 WebP，网格与详情共用构图，优先于自动缩略图，原图保持不变。
+可以采用 Windows 文件关联图标，也可以按后缀指定自己的图标。自定义图标支持多种裁切比例，便于区分项目文件、视频、文档和图片。
 
-<details>
-<summary>查看封面裁切与图标设置</summary>
-
-![裁切自制插画并预览方形封面](docs/screenshots/custom-cover.png)
-
-![图标样式、文件后缀分类和自定义图标选项](docs/screenshots/file-icons.png)
-
-</details>
+<img src="docs/screenshots/file-icons.png" width="620" alt="自定义后缀图标列表及 blend、mp4、png 等文件类型的预览" />
 
 ### 媒体预览与缩略图
 
 结合 Windows 原生缩略图、后台生成与缓存，识别音频属性和音乐封面。视频缩略图可选 GPU 加速，无法硬解时回退到 CPU。自动播放与读取压缩包内图片默认关闭，可分别开启。预览效果取决于文件内容、编码、系统组件及显卡驱动，部分设备和短视频可能没有加速收益。
 
-<details>
-<summary>查看视频预览与媒体属性</summary>
-
-![演示 MP4 文件的缩略图、预览、时长与视频编码](docs/screenshots/media-preview.png)
-
-</details>
+![从灵感收藏中选中 MP4 文件，右侧显示画面、时长、编码及标签](docs/screenshots/media-preview.png)
 
 ### 多资料库与便携管理
 
 可为多个独立资料库命名、重新定位、导入、导出、备份和恢复。通过未连接文件检查和导入差异检查核对变化，确认后再清理失效记录。
 
-<details>
-<summary>查看资料库管理与首次使用设置</summary>
+![管理声音素材、山海图集和海报设计三个演示资料库](docs/screenshots/library-manager.png)
 
-![演示资料库的资源目录、管理目录与连接状态](docs/screenshots/library-manager.png)
+### 个性化设置与中文界面
 
-![首次配置操作方式、字体、图标及主题](docs/screenshots/first-run.png)
+可切换简体中文和英文。提供简约黑、经典、少女漫画风 1 和少女漫画风 2 四种主题。可以调整界面字体、字号、字体颜色和预览边框。
 
-</details>
+<img src="docs/screenshots/personalization.png" width="480" alt="简约黑主题的界面字体、字号和预览边框设置" />
 
 ## 开始使用与数据安全
 
