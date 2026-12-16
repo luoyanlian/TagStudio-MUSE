@@ -176,3 +176,10 @@ path = [
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 TagStudio-MUSE contributors"
 SPDX-License-Identifier = "GPL-3.0-only"
+
+# Original r5 window captures using a synthetic demonstration library.
+[[annotations]]
+path = ["docs/screenshots/*.png"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 TagStudio-MUSE contributors"
+SPDX-License-Identifier = "GPL-3.0-only"

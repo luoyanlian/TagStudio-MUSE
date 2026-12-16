@@ -1,5 +1,7 @@
 # Windows x64 目录构建
 
+> 本文记录仓库参考配置。重建 v1.7.7 Windows 便携预发行版，请使用[对应源码专用附件](../SOURCE.md)内的构建说明、媒体锁和许可声明，并参阅[发行正文](https://github.com/luoyanlian/TagStudio-MUSE/releases/tag/v1.7.7)中的补充声明。该软件使用 MUSE 自建的 FFmpeg 9.1。
+
 使用 CPython 3.14.10 x64。参考构建采用 python-build-standalone 20261110（https://github.com/astral-sh/python-build-standalone/releases），核对 python314.dll。FFmpeg 9.1 essentials 来自 https://www.gyan.dev/ffmpeg/builds/ 。核对两工具、许可及具体参数见 scripts/windows-inputs.json。Windows wheel 精确地址和摘要见 scripts/windows-wheels.txt，直接依赖见 pyproject.toml，其余为传递依赖或打包工具。使用项目已有 uv 0.13.9 或支持哈希校验的安装工具。预编译 wheel 打包不依赖本地 C++ 编译器，第三方原生库从源重建的工具与补丁仍须分别复核。
 
 从完整源码根使用 PowerShell，指定空的外部构建目录及已核对的 FFmpeg 解压根。环境中不放 GitHub 凭据。

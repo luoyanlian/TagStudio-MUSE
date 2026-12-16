@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # TagStudio-MUSE · Windows x64 · 第三方声明
 
+> 本文记录仓库参考配置。重建 v1.7.7 Windows 便携预发行版，请使用[对应源码专用附件](SOURCE.md)内的构建说明、媒体锁和许可声明，并参阅[发行正文](https://github.com/luoyanlian/TagStudio-MUSE/releases/tag/v1.7.7)中的补充声明。该软件使用 MUSE 自建的 FFmpeg 9.1。
+
 本项目是 [TagStudio Alpha v9.6.4](https://github.com/TagStudioDev/TagStudio/tree/39a3d912b58f49c0bbfa41a2f186b72b3d5b69a2) 的非官方衍生版。Copyright © TagStudio Contributors。保留各文件作者及独立许可，整体依 GPL-3.0-only 提供，无担保。2026-12-13，MUSE v1.7.7 修改 Windows 便携构建、授权阅读、迁移及升级流程。此前修改包括检索、离线资料库、主题、预览及导入。见 LICENSE、REUSE.toml、credits.txt 和对应源码内的文件头。译文适用 GPL-3.0-or-later，独立 MIT 文件按原许可。
 
 本树只分发应用源码。下文有关 Windows 冻结包、原生库和工具的说明针对参考构建，相关二进制需独立取得，未随源码分发。

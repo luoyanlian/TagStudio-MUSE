@@ -1,5 +1,7 @@
 # FFmpeg / FFprobe source information
 
+> 本文记录仓库参考配置。重建 v1.7.7 Windows 便携预发行版，请使用[对应源码专用附件](../SOURCE.md)内的构建说明、媒体锁和许可声明，并参阅[发行正文](https://github.com/luoyanlian/TagStudio-MUSE/releases/tag/v1.7.7)中的补充声明。该软件使用 MUSE 自建的 FFmpeg 9.1。
+
 The reference Windows build uses the Windows x64 executables (not included in the source tree) from Gyan's FFmpeg 9.1 essentials build.
 
 - Binary distribution: https://github.com/GyanD/codexffmpeg/releases/tag/9.1
