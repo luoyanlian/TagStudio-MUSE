@@ -1,0 +1,17 @@
+<!-- SPDX-FileCopyrightText: (c) TagStudio Contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#dbead4"/>
+      <stop offset=".57" stop-color="#d8e9d1"/>
+      <stop offset="1" stop-color="#cee4c6"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 263q0 60 53 60h174q53 0 53-60v10q0 57-53 57H73q-53 0-53-57Z" fill="#b9d3ad"/>
+  <path d="M73 10h125q8 0 16 8l80 78q6 6 6 17v154q0 56-53 56H73q-53 0-53-56V63q0-53 53-53Z" fill="url(#paper)"/>
+  <path d="M195 10h4q8 0 16 8l79 78q5 5 6 10h-61q-44 0-44-45Z" fill="#c3dcb7"/>
+  <path d="M207 12q4 2 8 6l79 78h-54q-33 0-33-35Z" fill="#e3eedb"/>
+  <path fill="#8aa17d" fill-rule="evenodd" d="M147 74h16q7 0 7 7v10l12 5 8-8q5-5 10 0l12 13q5 4 0 9l-8 9 5 12h10q7 0 7 6v16q0 7-7 7h-10l-5 12 8 8q5 5 0 10l-12 13q-5 5-10 0l-9-8-11 5v10q0 7-7 7h-16q-7 0-7-7v-10l-12-5-8 8q-5 5-10 0l-12-13q-5-5 0-10l8-8-5-12H91q-7 0-7-7v-16q0-6 7-6h10l5-12-8-8q-5-5 0-10l12-13q5-5 10 0l8 8 12-5V81q0-7 7-7Zm8 44a24 24 0 1 0 0 48 24 24 0 1 0 0-48Z"/>
+  <rect x="45" y="224" width="230" height="78" rx="32" fill="#fbf5f3"/>
+</svg>

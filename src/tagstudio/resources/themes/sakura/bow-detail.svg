@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="68" height="46" viewBox="0 0 68 46">
+  <!-- SPDX-FileCopyrightText: (c) TagStudio Contributors -->
+  <!-- SPDX-License-Identifier: GPL-3.0-only -->
+  <defs><linearGradient id="satin" x2="0" y2="1">
+    <stop stop-color="#fff6f8"/><stop offset="1" stop-color="#f8c9d8"/>
+  </linearGradient></defs>
+  <g fill="url(#satin)" stroke="#e384a6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 22c-9 3-16 6-25 16l6 1 1 5c12-5 18-13 22-20z"/>
+    <path d="M36 21c9 1 17 6 27 17l-6 1-1 5c-12-4-18-13-23-20z"/>
+    <path d="M32 17C21 10 11 2 6 4 1 6 1 14 2 24c1 4 4 6 10 4l20-7z"/>
+    <path d="M36 17C48 8 57 2 62 4c5 3 6 11 4 20-1 4-4 6-10 4l-20-7z"/>
+    <path d="M9 24l19-5m31 5-19-5" fill="none" stroke="#ec9db9"/>
+    <rect x="29" y="15" width="10" height="10" rx="4.1" fill="#f7c7cf"/>
+  </g>
+</svg>

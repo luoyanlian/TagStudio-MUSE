@@ -1,0 +1,223 @@
+# SPDX-FileCopyrightText: (c) TagStudio Contributors
+# SPDX-License-Identifier: GPL-3.0-only
+
+
+from typing import override
+from warnings import catch_warnings
+
+import structlog
+from PySide6.QtCore import Signal
+from PySide6.QtGui import QAction, QShowEvent
+from PySide6.QtWidgets import QGraphicsOpacityEffect, QMessageBox, QWidget
+
+from tagstudio.core.library.alchemy.library import Library
+from tagstudio.core.library.alchemy.models import Tag
+from tagstudio.core.query_lang.exact import valid_user_tag_name
+from tagstudio.core.utils.types import unwrap
+from tagstudio.i18n.translations import Translations
+from tagstudio.qt.app_settings import AppSettings
+from tagstudio.qt.controllers.capsule import Capsule
+from tagstudio.qt.controllers.edit_tag_panel import EditTagPanel
+from tagstudio.qt.controllers.modal import Modal
+from tagstudio.qt.controllers.modal_content import ModalContent
+from tagstudio.qt.controllers.suggest_box import SuggestBox
+from tagstudio.qt.controllers.underlined_widget import UnderlinedWidget
+
+logger = structlog.get_logger(__name__)
+
+
+class TagSuggestBox(SuggestBox[Tag]):
+    search_for_tag = Signal(int)
+
+    def __init__(self, library: Library, settings: AppSettings, placeholder_text: str = "") -> None:
+        super().__init__(library, settings, placeholder_text)
+
+        # Context Menu Actions
+        self._edit_on_create_action = QAction(Translations["settings.edit_tag_on_create"], self)
+        self._edit_on_create_action.setCheckable(True)
+        self.addAction(self._edit_on_create_action)
+        self.layout().search_field.addAction(self._edit_on_create_action)
+        self._edit_on_create_action.triggered.connect(
+            lambda checked: self._toggle_edit_on_tag_create(checked)
+        )
+
+        self._sort_added_last_action = QAction(Translations["settings.sort_added_tags_last"], self)
+        self._sort_added_last_action.setCheckable(True)
+        self.addAction(self._sort_added_last_action)
+        self.layout().search_field.addAction(self._sort_added_last_action)
+        self._sort_added_last_action.triggered.connect(
+            lambda checked: self._toggle_sort_added_last(checked)
+        )
+
+    def _toggle_edit_on_tag_create(self, checked: bool) -> None:
+        """Toggle the setting for opening the edit window after creating a tag."""
+        self._settings.edit_tag_on_create = checked
+        self._settings.save()
+
+    def _toggle_sort_added_last(self, checked: bool) -> None:
+        self._settings.sort_added_tags_last = checked
+        self._settings.save()
+        self._on_search_query_changed(self.layout().search_field.text())
+
+    @override
+    def showEvent(self, event: QShowEvent) -> None:
+        self._edit_on_create_action.setChecked(self._settings.edit_tag_on_create)
+        self._sort_added_last_action.setChecked(self._settings.sort_added_tags_last)
+        return super().showEvent(event)
+
+    @override
+    def _on_item_create(self) -> None:
+        """Creates a new tag and adds it to the currently selected entries.
+
+        Optionally opens up an edit panel after creation and before adding to entries.
+        Populates name field using current search query.
+        """
+        query: str = self.layout().search_field.text()
+
+        if self._settings.edit_tag_on_create:
+            panel: EditTagPanel = EditTagPanel(self._lib)
+            modal: Modal = Modal(
+                panel, Translations["tag.new"], Translations["tag.new"], is_savable=True
+            )
+            if query.strip():
+                panel.set_name(query)
+
+            modal.saved.connect(lambda: self._create_item_from_modal(panel))
+            modal.show()
+        else:
+            if not valid_user_tag_name(query):
+                QMessageBox.information(
+                    self, Translations["tag.new"], Translations["tag.invalid_whitespace"]
+                )
+                return
+            tag = self._lib.add_tag(Tag(name=query))
+            if tag is None:
+                return
+            self._on_item_chosen(tag)
+            self._clear_search_query()
+
+    @override
+    def _on_item_edit(self, item: Tag) -> None:
+        edit_tag_panel: EditTagPanel = EditTagPanel(self._lib, tag=item)
+        modal: Modal = Modal(
+            edit_tag_panel,
+            self._lib.tag_display_name(item),
+            Translations["tag.edit"],
+            is_savable=True,
+        )
+        modal.saved.connect(lambda: self._edit_item(edit_tag_panel))
+        modal.show()
+
+    @override
+    def _on_item_chosen(self, item: Tag) -> None:
+        self.item_chosen.emit(item.id)
+        self._clear_search_query()
+        self.done.emit("*")  # The query does not matter
+
+    @override
+    def _update_hint_icon(self) -> None:
+        results = bool(len(self._search_results) > 0)
+
+        if not self._is_shift_held and self._is_selected_item_added():
+            self.set_hint_icon(self._rm.hint_tag_added)
+        elif self._is_shift_held:
+            self.set_hint_icon(self._rm.hint_tag_create)
+        elif results and self._is_selected_item_added():
+            self.set_hint_icon(self._rm.hint_tag_added)
+        elif results:
+            self.set_hint_icon(self._rm.hint_tag_add)
+        elif self._is_query_invalid():
+            self.set_hint_icon(self._rm.hint_tag_issue)
+        elif self.layout().search_field.text():
+            self.set_hint_icon(self._rm.hint_tag_create)
+        else:
+            self.set_hint_icon(None)
+
+    @override
+    def _search_items(self, query: str) -> tuple[list[Tag], list[Tag]]:
+        if query != "":
+            return self._lib.search_tags(name=query, limit=0, user_only=True)
+        else:
+            return ([], [])
+
+    @override
+    def _set_item_widget(self, item: Tag | None, index: int) -> None:
+        """Set the tag of a tag widget at a specific index."""
+        underlined_widget: UnderlinedWidget = self._get_item_widget(index, self._lib)
+        capsule = underlined_widget.widget
+        assert isinstance(capsule, Capsule)
+        capsule.has_remove = False
+        underlined_widget.setHidden(item is None)
+        if item and item.id in self.added:
+            opacity_effect = QGraphicsOpacityEffect(self)
+            opacity_effect.setOpacity(0.3)
+            capsule.setGraphicsEffect(opacity_effect)
+        else:
+            capsule.setGraphicsEffect(None)  # pyright: ignore[reportArgumentType]
+
+        if item is None:
+            return
+
+        capsule.set_text(self._lib.tag_display_name(item))
+        capsule.set_color_group(item.color)
+
+        # Select first item
+        underlined_widget.toggle_underline(index != 0)
+
+        # Disconnect previous callbacks
+        with catch_warnings(record=True):
+            capsule.on_click.disconnect()
+            capsule.on_edit.disconnect()
+            capsule.on_search.disconnect()
+
+        # Connect callbacks
+        capsule.on_edit.connect(lambda edit_tag=item: self._on_item_edit(edit_tag))
+        capsule.on_click.connect(lambda tag=item: self._on_item_chosen(tag))
+        capsule.on_search.connect(lambda tag_id=item.id: self.search_for_tag.emit(tag_id))
+
+    @override
+    def _create_item_from_modal(self, edit_item_panel: ModalContent) -> None:
+        if isinstance(edit_item_panel, EditTagPanel):
+            tag: Tag = edit_item_panel.build_tag()
+            self._lib.add_tag(
+                tag,
+                parent_ids=edit_item_panel.parent_ids,
+                aliases=edit_item_panel.aliases,
+                exclusion_ids=edit_item_panel.exclusion_ids,
+            )
+            self._on_item_chosen(tag)
+
+        edit_item_panel.hide()
+        self._on_search_query_changed(self.layout().search_field.text())
+
+    @override
+    def _edit_item(self, edit_item_panel: ModalContent) -> None:
+        if not isinstance(edit_item_panel, EditTagPanel):
+            return
+
+        self._lib.update_tag(
+            tag=edit_item_panel.build_tag(),
+            parent_ids=edit_item_panel.parent_ids,
+            aliases=edit_item_panel.aliases,
+            exclusion_ids=edit_item_panel.exclusion_ids,
+        )
+        self._update_items(self.layout().search_field.text())
+
+    @override
+    def _get_item_widget(self, index: int, library: Library | None) -> UnderlinedWidget:
+        """Gets the item widget at a specific index."""
+        # Create any new item widgets needed up to the given index
+        if self.layout().content_layout.count() <= index:
+            while self.layout().content_layout.count() <= index:
+                capsule = Capsule(
+                    has_edit=True, has_remove=True, search_label=Translations["tag.search_for_tag"]
+                )
+                capsule.on_remove.connect(self._update_items)
+                widget = UnderlinedWidget(capsule)
+                widget.setHidden(True)
+                self.layout().content_layout.addWidget(widget)
+
+        item = unwrap(self.layout().content_layout.itemAt(index))
+        widget_: QWidget = unwrap(item.widget())
+        assert isinstance(widget_, UnderlinedWidget)
+        return widget_

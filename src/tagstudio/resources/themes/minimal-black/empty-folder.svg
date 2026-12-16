@@ -1,0 +1,15 @@
+<!-- SPDX-FileCopyrightText: (c) TagStudio Contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112">
+  <path d="M12 52q-2-7 6-7h36q6 0 9 8h38q7 0 5 8l-7 33q-1 6-8 6H27q-7 0-9-7Z"
+        fill="#8e8e8e"/>
+  <g transform="translate(33 25) rotate(-12)">
+    <path d="M0 4q0-4 5-4h31l16 16v47H0Z" fill="#fff" stroke="#969696"
+          stroke-width="4" stroke-linejoin="round"/>
+    <path d="M10 18h21M10 29h29M10 40h29" fill="none" stroke="#969696"
+          stroke-linecap="round" stroke-width="3.8"/>
+  </g>
+  <path d="M35 60q2-6 8-6h63q7 0 5 7l-8 32q-2 7-8 7H28q-7 0-5-7Z" fill="#c8c8c8"/>
+  <path d="m96 20 5-9m3 16 8-6m-4 14 11-2" stroke="#969696" stroke-width="3.2"
+        stroke-linecap="round" fill="none"/>
+</svg>

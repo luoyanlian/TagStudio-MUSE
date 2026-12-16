@@ -1,0 +1,178 @@
+version = 1
+
+[[annotations]]
+path = [
+    "tests/fixtures/**",
+
+    "contrib/.vscode/launch.json",
+    "docs/CNAME",
+    "docs/assets/**",
+    "src/tagstudio/qt/resources.json",
+    "src/tagstudio/resources/tagstudio.desktop",
+    "src/tagstudio/resources/templates/ts_ignore_template.txt",
+    "src/tagstudio/resources/templates/ts_ignore_template_blank.txt",
+    "src/tagstudio/resources/qt/images/about_bg.jpg",
+    "src/tagstudio/resources/qt/images/arrow-right.svg",
+    "src/tagstudio/resources/qt/images/box_icon_empty_128.png",
+    "src/tagstudio/resources/qt/images/box_icon_filled_128.png",
+    "src/tagstudio/resources/qt/images/broken_link_icon.png",
+    "src/tagstudio/resources/qt/images/bxs-volume-mute-solid.png",
+    "src/tagstudio/resources/qt/images/collation_icon_128.png",
+    "src/tagstudio/resources/qt/images/file_icons/adobe_illustrator.png",
+    "src/tagstudio/resources/qt/images/file_icons/adobe_photoshop.png",
+    "src/tagstudio/resources/qt/images/file_icons/affinity_photo.png",
+    "src/tagstudio/resources/qt/images/file_icons/archive.png",
+    "src/tagstudio/resources/qt/images/file_icons/audio.png",
+    "src/tagstudio/resources/qt/images/file_icons/document.png",
+    "src/tagstudio/resources/qt/images/file_icons/ebook.png",
+    "src/tagstudio/resources/qt/images/file_icons/file_generic.png",
+    "src/tagstudio/resources/qt/images/file_icons/font.png",
+    "src/tagstudio/resources/qt/images/file_icons/image.png",
+    "src/tagstudio/resources/qt/images/file_icons/image_vector.png",
+    "src/tagstudio/resources/qt/images/file_icons/material.png",
+    "src/tagstudio/resources/qt/images/file_icons/model.png",
+    "src/tagstudio/resources/qt/images/file_icons/presentation.png",
+    "src/tagstudio/resources/qt/images/file_icons/program.png",
+    "src/tagstudio/resources/qt/images/file_icons/shader.png",
+    "src/tagstudio/resources/qt/images/file_icons/shortcut.png",
+    "src/tagstudio/resources/qt/images/file_icons/spreadsheet.png",
+    "src/tagstudio/resources/qt/images/file_icons/text.png",
+    "src/tagstudio/resources/qt/images/file_icons/video.png",
+    "src/tagstudio/resources/qt/images/ignored_128.png",
+    "src/tagstudio/resources/qt/images/ignored_stat.png",
+    "src/tagstudio/resources/qt/images/splash/95.png",
+    "src/tagstudio/resources/qt/images/splash/aurora.png",
+    "src/tagstudio/resources/qt/images/splash/classic.png",
+    "src/tagstudio/resources/qt/images/splash/goo_gears.png",
+    "src/tagstudio/resources/qt/images/star_icon_empty_128.png",
+    "src/tagstudio/resources/qt/images/star_icon_filled_128.png",
+    "src/tagstudio/resources/qt/images/thumb_loading.png",
+    "src/tagstudio/resources/qt/images/unlinked_stat.png",
+    "tests/qt/__snapshots__/test_folders_to_tags.ambr",
+
+    ".git-blame-ignore-revs",
+    ".gitattributes",
+    ".github/FUNDING.yml",
+    ".github/ISSUE_TEMPLATE/**",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    ".gitignore",
+    "flake.lock",
+]
+SPDX-FileCopyrightText = "(c) TagStudio Contributors"
+SPDX-License-Identifier = "GPL-3.0-only"
+
+[[annotations]]
+path = ["src/tagstudio/resources/translations/*.json"]
+SPDX-FileCopyrightText = "(c) TagStudio Contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = [
+    "src/tagstudio/resources/qt/images/bxs-clipboard-regular.png",
+    "src/tagstudio/resources/qt/images/bxs-left-arrow.png",
+    "src/tagstudio/resources/qt/images/bxs-pencil-solid.png",
+    "src/tagstudio/resources/qt/images/bxs-right-arrow.png",
+    "src/tagstudio/resources/qt/images/bxs-trash-solid.png",
+    "src/tagstudio/resources/qt/images/bxs-volume-full-solid.png",
+    "src/tagstudio/resources/qt/images/file_icons/database.png",
+]
+SPDX-FileCopyrightText = "(c) 2026 Boxicons"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+    "src/tagstudio/resources/qt/images/hint_field_add.png",
+    "src/tagstudio/resources/qt/images/hint_tag_add.png",
+]
+SPDX-FileCopyrightText = "(c) github:google/material-design-icons Contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+    "src/tagstudio/resources/qt/images/alert.png",
+    "src/tagstudio/resources/qt/images/pause.png",
+]
+SPDX-FileCopyrightText = [
+    "(c) github:google/material-design-icons Contributors",
+    "(c) TagStudio Contributors",
+]
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+    "src/tagstudio/resources/qt/images/arrow-right-bottom-bold.svg",
+    "src/tagstudio/resources/qt/images/dupe_file_stat.png",
+    "src/tagstudio/resources/qt/images/hint_field_create.png",
+    "src/tagstudio/resources/qt/images/hint_field_issue.png",
+    "src/tagstudio/resources/qt/images/hint_tag_added.png",
+    "src/tagstudio/resources/qt/images/hint_tag_create.png",
+    "src/tagstudio/resources/qt/images/hint_tag_issue.png",
+    "src/tagstudio/resources/qt/images/information-slab-circle-outline.svg",
+    "src/tagstudio/resources/qt/images/information-slab-circle.svg",
+]
+SPDX-FileCopyrightText = "(c) github:Templarian/MaterialDesign Contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["src/tagstudio/resources/qt/fonts/Oxanium-Bold.ttf"]
+SPDX-FileCopyrightText = "(c) 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)"
+SPDX-License-Identifier = "OFL-1.1"
+
+
+[[annotations]]
+path = ["src/tagstudio/resources/fonts/JetBrainsMono/**"]
+SPDX-FileCopyrightText = "(c) 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["src/tagstudio/resources/fonts/MaoKenTangYuan-beta0.12-20210702.ttf"]
+SPDX-FileCopyrightText = "2020 Maoken, NFSL2001 and contributors listed in LICENSES/MaoKenTangYuan-OFL-1.1.txt"
+SPDX-License-Identifier = "OFL-1.1"
+
+# 2026-12-13. Only the original MUSE contributions to the listed artwork.
+# Existing upstream and third-party rights and notices remain in effect.
+# Payment images are excluded. No endorsement by upstream is implied.
+[[annotations]]
+path = [
+    "src/tagstudio/resources/file_icons/shoujo_manga/archive.svg",
+    "src/tagstudio/resources/file_icons/shoujo_manga/document.svg",
+    "src/tagstudio/resources/file_icons/shoujo_manga/image.svg",
+    "src/tagstudio/resources/file_icons/shoujo_manga/media.svg",
+    "src/tagstudio/resources/file_icons/shoujo_manga/model.svg",
+    "src/tagstudio/resources/file_icons/shoujo_manga/other.svg",
+    "src/tagstudio/resources/file_icons/shoujo_manga/program.svg",
+    "src/tagstudio/resources/icon.icns",
+    "src/tagstudio/resources/icon.ico",
+    "src/tagstudio/resources/icon.png",
+    "src/tagstudio/resources/icon_nightly.icns",
+    "src/tagstudio/resources/icon_nightly.ico",
+    "src/tagstudio/resources/icon_nightly.png",
+    "src/tagstudio/resources/qt/images/tagstudio_logo-text_color.png",
+    "src/tagstudio/resources/qt/images/tagstudio_logo-text_mono.png",
+    "src/tagstudio/resources/qt/images/tagstudio_muse_wordmark.png",
+    "src/tagstudio/resources/themes/minimal-black/check.svg",
+    "src/tagstudio/resources/themes/minimal-black/chevron-down.svg",
+    "src/tagstudio/resources/themes/minimal-black/chevron-left.svg",
+    "src/tagstudio/resources/themes/minimal-black/chevron-right.svg",
+    "src/tagstudio/resources/themes/minimal-black/chevron-up.svg",
+    "src/tagstudio/resources/themes/minimal-black/empty-folder.svg",
+    "src/tagstudio/resources/themes/minimal-black/search.svg",
+    "src/tagstudio/resources/themes/minimal-black/tag.svg",
+    "src/tagstudio/resources/themes/sakura/bow-detail.svg",
+    "src/tagstudio/resources/themes/sakura/bow-empty.svg",
+    "src/tagstudio/resources/themes/sakura/bow-footer.svg",
+    "src/tagstudio/resources/themes/sakura/bow-header.svg",
+    "src/tagstudio/resources/themes/sakura/bow.svg",
+    "src/tagstudio/resources/themes/sakura/chevron.svg",
+    "src/tagstudio/resources/themes/sakura/flower.ico",
+    "src/tagstudio/resources/themes/sakura/flower.svg",
+    "src/tagstudio/resources/themes/sakura/search-heart.svg",
+    "src/tagstudio/resources/themes/shoujo/arrow-up.svg",
+    "src/tagstudio/resources/themes/shoujo/arrow.svg",
+    "src/tagstudio/resources/themes/shoujo/bow.svg",
+    "src/tagstudio/resources/themes/shoujo/check.svg",
+    "src/tagstudio/resources/themes/shoujo/sakura.svg",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 TagStudio-MUSE contributors"
+SPDX-License-Identifier = "GPL-3.0-only"

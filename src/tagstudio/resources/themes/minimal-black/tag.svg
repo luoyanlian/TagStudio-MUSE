@@ -1,0 +1,7 @@
+<!-- SPDX-FileCopyrightText: (c) TagStudio Contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <path d="M4 4h11l13 13a2 2 0 0 1 0 2.8L20 28a2 2 0 0 1-2.8 0L4 14.8Z"
+        fill="#fafafa" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="10" cy="10" r="2.3" fill="#151515"/>
+</svg>

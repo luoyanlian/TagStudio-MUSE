@@ -1,0 +1,96 @@
+/* SPDX-FileCopyrightText: (c) TagStudio Contributors
+ * SPDX-License-Identifier: GPL-3.0-only */
+
+QMainWindow, QDialog, QWidget[tagstudioWindow="true"] {{ background: {paper}; }}
+QMenuBar {{ background: {light}; min-height: 35px; padding: 3px 7px 2px; }}
+QMenuBar::item:selected, QMenuBar::item:pressed {{ background: {accent}; }}
+QMenu {{
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {surface}, stop:1 {paper});
+    border: 1px solid {edge}; border-radius: 12px; padding: 10px 6px;
+}}
+QMenu::item {{ border-radius: 7px; padding: 5px 24px; }}
+QMenu::item:selected {{ background: {accent}; }}
+QMenu::separator {{ height: 18px; background: transparent; margin: 0px 6px; }}
+QComboBox > QFrame {{
+    background: {surface}; border: 1px solid {edge}; border-radius: 12px;
+}}
+QComboBox > QFrame QAbstractItemView {{
+    background: {surface}; border: 0; border-radius: 8px;
+}}
+QComboBox {{ combobox-popup: 0; combobox-list-mousetracking: 1; }}
+QComboBox QListView {{ qproperty-spacing: 4; }}
+QComboBox QAbstractItemView::item {{ min-height: 23px; padding: 2px 7px; border-radius: 6px; }}
+QComboBox QAbstractItemView::item:hover, QComboBox QAbstractItemView::item:selected {{
+    background: {accent}; color: palette(text);
+}}
+
+QFrame#sakuraSearch, QFrame#sakuraFilters, QWidget#sakuraPagination {{
+    background: {paper}; border: 1px solid {edge}; border-radius: 13px;
+}}
+QPushButton, QToolButton, QComboBox {{
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {surface}, stop:1 {light});
+    border: 1px solid {edge}; border-radius: 12px;
+}}
+QPushButton:hover, QToolButton:hover, QComboBox:hover {{ background: {light}; }}
+QPushButton:pressed, QToolButton:pressed, QComboBox:on,
+QPushButton:default, QPushButton[themeRole="pink"] {{ background: {accent}; }}
+QPushButton[themeRole="lavender"] {{ background: {light}; border-color: {edge}; }}
+QPushButton:disabled, QToolButton:disabled, QComboBox:disabled {{
+    color: #8c7782; background: #f5edf0; border-color: #dfcbd3;
+}}
+QPushButton#back_button, QPushButton#forward_button {{ min-width: 22px; padding: 2px; }}
+QPushButton[themePreview="true"] {{ padding: 0; border: 0; background: transparent; }}
+QPushButton:focus, QToolButton:focus, QComboBox:focus, QLineEdit:focus,
+QSpinBox:focus, QListView:focus {{ border-color: {strong}; }}
+QComboBox QAbstractItemView {{ background: {surface}; selection-background-color: {accent}; }}
+QComboBox#sorting_mode_combobox {{ min-width: 86px; }}
+QComboBox#sorting_direction_combobox {{ min-width: 48px; }}
+QComboBox#thumb_size_combobox {{ min-width: 104px; }}
+QComboBox#sorting_mode_combobox, QComboBox#sorting_direction_combobox,
+QComboBox#thumb_size_combobox {{ min-height: 18px; border-radius: 13px; padding-left: 11px; }}
+QComboBox::down-arrow, QToolButton::menu-indicator {{
+    image: url("{assets}/chevron.svg"); width: 11px; height: 7px;
+}}
+QLineEdit, QSpinBox, QDoubleSpinBox, QDateTimeEdit, QTextEdit, QPlainTextEdit {{
+    background: {surface}; border: 1px solid {edge}; border-radius: 9px;
+    selection-background-color: {accent}; selection-color: palette(text);
+}}
+QLineEdit#search_field {{
+    border-radius: 13px; padding-right: 33px;
+    background-image: url("{assets}/search-heart.svg"); background-repeat: no-repeat;
+    background-position: right center;
+}}
+QCheckBox::indicator, QRadioButton::indicator {{
+    background: {surface}; border-color: {strong};
+}}
+QCheckBox#show_hidden_entries_checkbox::indicator:unchecked {{ background: {surface}; }}
+QCheckBox::indicator:checked {{ background: {strong}; border-color: {strong}; }}
+QCheckBox::indicator:disabled, QRadioButton::indicator:disabled {{
+    background: #f2e6ec; border-color: #d9c0cd;
+}}
+QListView, QTreeView, QTableView {{
+    background: {surface}; alternate-background-color: {paper}; border-color: {edge};
+    selection-background-color: {accent};
+}}
+QScrollBar:vertical, QScrollBar:horizontal {{ background: {light}; }}
+QScrollBar::handle {{ background: {edge}; }}
+QScrollBar::handle:hover {{ background: {strong}; }}
+QSplitter#content_splitter::handle {{ background: {light}; border-radius: 4px; }}
+QFrame[themeInspector="true"] {{ background: {paper}; border-color: {edge}; }}
+QFrame[themeInspector="true"] QPushButton[themeRole]:disabled {{
+    background: {light}; border-color: {edge}; color: #8c7782;
+}}
+QFrame[themeRulesPanel="true"] {{
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {paper}, stop:1 {surface});
+    border-color: {edge};
+}}
+QGroupBox#shoujoRuleBody {{ background: transparent; padding: 0; }}
+QGroupBox#shoujoRuleBody QLineEdit, QGroupBox#shoujoRuleBody QListWidget {{
+    background: {surface}; border-color: {edge};
+}}
+QCheckBox#black_enabled::indicator:unchecked {{ border-color: #a563bd; }}
+QCheckBox#white_enabled::indicator:unchecked {{ border-color: {strong}; }}
+QWidget#sakuraEntryPanel {{
+    background: transparent; border: 1px solid {edge}; border-radius: 13px;
+}}
+QStatusBar {{ background: {light}; padding: 1px 5px; }}

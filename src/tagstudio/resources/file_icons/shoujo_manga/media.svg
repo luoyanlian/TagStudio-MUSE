@@ -1,0 +1,17 @@
+<!-- SPDX-FileCopyrightText: (c) TagStudio Contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e2c3f2"/>
+      <stop offset=".57" stop-color="#e1c2f1"/>
+      <stop offset="1" stop-color="#d6b9ec"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 263q0 60 53 60h174q53 0 53-60v10q0 57-53 57H73q-53 0-53-57Z" fill="#caa9e4"/>
+  <path d="M73 10h125q8 0 16 8l80 78q6 6 6 17v154q0 56-53 56H73q-53 0-53-56V63q0-53 53-53Z" fill="url(#paper)"/>
+  <path d="M195 10h4q8 0 16 8l79 78q5 5 6 10h-61q-44 0-44-45Z" fill="#cfade5"/>
+  <path d="M207 12q4 2 8 6l79 78h-54q-33 0-33-35Z" fill="#e8d2f5"/>
+  <path d="M120 158v-51q0-9 9-11l59-14q13-4 13 9v80a24 24 0 1 1-17-23v-39l-47 11v59a24 24 0 1 1-17-21Z" fill="#9e74af"/>
+  <rect x="45" y="224" width="230" height="78" rx="32" fill="#fbf3f6"/>
+</svg>

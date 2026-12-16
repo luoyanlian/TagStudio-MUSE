@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- SPDX-FileCopyrightText: (c) TagStudio Contributors -->
+  <!-- SPDX-License-Identifier: GPL-3.0-only -->
+  <path d="M11.8 9.3C8 3.2 17.9.5 20.4 5.6c.7 1.4.9 2.6.7 4.1 5.8-3.2 11.3 2 8 6.9-1.1 1.7-2.7 2.6-4.6 2.8 3.7 4.7.4 9.9-4 9.2-2.1-.4-3.8-2-4.6-3.9-1.8 5.1-7.8 5.2-9.4 1.4-.9-2.1-.3-4.2.8-5.8-5.7.2-8-5.4-4.3-8.9 2.6-2.5 6.2-2.7 8.8-2.1Z" fill="#fff5f8" stroke="#e681a7" stroke-width="1.55" stroke-linejoin="round"/>
+  <circle cx="16" cy="16.2" r="3.7" fill="#f7c7cf" stroke="#ec96b4" stroke-width=".65"/>
+</svg>

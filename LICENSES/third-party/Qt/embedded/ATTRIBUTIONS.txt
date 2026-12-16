@@ -1,0 +1,42 @@
+Qt 6.11.2 — third-party attributions for source modules and plugins
+TIFF Software Distribution (libtiff) | 4.7.2 | libtiff | Copyright (c) 1988-1997 Sam Leffler
+Copyright (c) 1991-1997 Silicon Graphics, Inc. | libtiff.txt
+
+WebP (libwebp) | 1.6.0 | BSD-3-Clause | Copyright (c) 2010, Google Inc. All rights reserved. | libwebp.txt
+
+pffft | 02fe7715a5bf8bfd914681c53429600f94e0f536 | BSD-3-Clause |  | pffft.txt
+
+Signalsmith Stretch | 1.0.0 | MIT | Copyright (c) 2022 Geraint Luff / Signalsmith Audio Ltd. | signalsmith-stretch.txt
+
+BLAKE2 (reference implementation) | ed1974ea83433eba7b2d95c5dcd9ac33cb847913 | CC0-1.0 OR Apache-2.0 | Copyright 2012, Samuel Neves <sneves@dei.uc.pt> | blake2.txt
+
+Efficient Binary-Decimal and Decimal-Binary Conversion Routines for IEEE Doubles | 3.4.0 | BSD-3-Clause | Copyright 2006-2012, the V8 project authors | doubleconversion.txt
+
+Easing Equations by Robert Penner |  | BSD-3-Clause | Copyright (c) 2001 Robert Penner | easing.txt
+
+Freetype 2 | 2.14.3 | FTL OR GPL-2.0-only | ['Copyright (c) 2007-2014 Adobe Systems Incorporated', 'Copyright (c) 2004-2026 Albert Chin-A-Young', 'Copyright (c) 2018-2026 Armin Hasitzka, David Turner, Robert Wilhelm, and Werner Lemberg', 'Copyright (c) 2000 Computing Research Labs, New Mexico State University', 'Copyright (c) 1996-2026 David Turner, Robert Wilhelm, Dominik Röttsches, and Werner Lemberg', 'Copyright (c) 2004-2026 David Turner, Robert Wilhelm, Werner Lemberg and George Williams', 'Copyright (c) 2022-2026 David Turner, Robert Wilhelm, Werner Lemberg, and Moazin Khatti', 'Copyright (c) 2008-2026 David Turner, Robert Wilhelm, Werner Lemberg, and suzuki toshiya', 'Copyright (c) 2003-2026 David Turner, Robert Wilhelm, and Werner Lemberg', 'Copyright (c) 2005-2026 David Turner', 'Copyright (c) 2007-2026 Derek Clegg and Michael Toftdal', 'Copyright (c) 2007 Dmitry Timoshkov for Codeweavers', 'Copyright (c) 2001-2015 Francesco Zappa Nardelli', 'Copyright (c) 2005, 2007, 2008, 2013 George Williams', 'Copyright (c) 2013-2026 Google, Inc. Google Author(s) Behdad Esfahbod and Stuart Gill', 'Copyright (c) 2013-2022 Google, Inc.', 'Copyright (c) 2003 Huw D M Davies for Codeweavers', 'Copyright (c) 2010-2026 Joel Klinghed', 'Copyright (c) 1996-2026 Just van Rossum, David Turner, Robert Wilhelm, and Werner Lemberg', 'Copyright (c) 2003-2026 Masatake YAMATO and Redhat K.K.', 'Copyright (c) 2004-2026 Masatake YAMATO, Redhat K.K, David Turner, Robert Wilhelm, and Werner Lemberg', 'Copyright (c) 2019-2026 Nikhil Ramakrishnan, David Turner, Robert Wilhelm, and Werner Lemberg', 'Copyright (c) 2009-2026 Oran Agra and Mickey Gabel', 'Copyright (c) 2007-2026 Rahul Bhalerao <rahul.bhalerao@redhat.com>', 'Copyright (c) 2002-2026 Roberto Alameda', 'Copyright (c) 2015-2026 Werner Lemberg', 'Copyright (c) 2004-2026 suzuki toshiya, Masatake YAMATO, Red Hat K.K., David Turner, Robert Wilhelm, and Werner Lemberg', 'Copyright (c) 2019 nyorain', 'Copyright (c) 2022-2026 David Turner, Robert Wilhelm, Werner Lemberg, George Williams, and Dominik Röttsches', 'Copyright (C) 2009, 2023  Red Hat, Inc.'] | freetype.txt
+
+HarfBuzz-NG | 14.3.0 | MIT | ['Copyright © 2010-2022  Google, Inc.', 'Copyright © 2015-2020  Ebrahim Byagowi', 'Copyright © 2019,2020  Facebook, Inc.', 'Copyright © 2012,2015  Mozilla Foundation', 'Copyright © 2011  Codethink Limited', 'Copyright © 2008,2010  Nokia Corporation and/or its subsidiary(-ies)', 'Copyright © 2009  Keith Stribley', 'Copyright © 2011  Martin Hosken and SIL International', 'Copyright © 2007  Chris Wilson', 'Copyright © 2005,2006,2020,2021,2022,2023  Behdad Esfahbod', 'Copyright © 2004,2007,2008,2009,2010,2013,2021,2022,2023  Red Hat, Inc.', 'Copyright © 1998-2005  David Turner and Werner Lemberg', 'Copyright © 2016  Igalia S.L.', 'Copyright © 2022  Matthias Clasen', 'Copyright © 2018,2021  Khaled Hosny', 'Copyright © 2018,2019,2020  Adobe, Inc', 'Copyright © 2013-2015  Alexei Podtelezhnikov'] | harfbuzz-ng.txt
+
+sRGB color profile icc file |  | LicenseRef-ICC-License | Copyright International Color Consortium, 2015 | icc-srgb-color-profile.txt
+
+LibPNG | 1.6.58 | Libpng AND libpng-2.0 | ['Copyright (c) 1995-2026 The PNG Reference Library Authors', 'Copyright (c) 2000-2026 Cosmin Truta', 'Copyright (c) 1998-2018 Glenn Randers-Pehrson', 'Copyright (c) 1996-1997 Andreas Dilger', 'Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.', 'Copyright (c) 2000-2017 Simon-Pierre Cadieux', 'Copyright (c) 2000-2017 Eric S. Raymond', 'Copyright (c) 2000-2017 Mans Rullgard', 'Copyright (c) 2000-2017 Gilles Vollant', 'Copyright (c) 2000-2017 James Yu', 'Copyright (c) 2000-2017 Mandar Sahastrabuddhe', 'Copyright (c) 1998-2000 Tom Lane', 'Copyright (c) 1998-2000 Willem van Schaik', 'Copyright (c) 1996-1997 John Bowler', 'Copyright (c) 1996-1997 Kevin Bracey', 'Copyright (c) 1996-1997 Sam Bushell', 'Copyright (c) 1996-1997 Magnus Holmgren', 'Copyright (c) 1996-1997 Greg Roelofs', 'Copyright (c) 1996-1997 Tom Tanner', 'Copyright (c) 1995-1996 Dave Martindale', 'Copyright (c) 1995-1996 Paul Schmidt', 'Copyright (c) 1995-1996 Tim Wegner'] | libpng.txt
+
+MD4C | 0.5.3 | MIT | Copyright © 2016-2024 Martin Mitáš | md4c.txt
+
+PCRE2 | 10.47 | LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception | ['Copyright (c) 1997-2007 University of Cambridge', 'Copyright (c) 2007-2024 Philip Hazel', 'Copyright (c) 2010-2024 Zoltan Herczeg'] | pcre2.txt
+
+PCRE2 - Stack-less Just-In-Time Compiler | 10.47 | BSD-2-Clause | Copyright Zoltan Herczeg | pcre2-sljit.txt
+
+Pixman | 0.17.12 | MIT | Copyright © 2009 Nokia Corporation | pixman.txt
+
+Secure Hash Algorithms SHA-384 and SHA-512 |  | BSD-3-Clause | Copyright (c) 2011 IETF Trust and the persons identified as authors of the code. | rfc6234.txt
+
+TinyCBOR | 7.0 | MIT | Copyright (C) 2015-2025 Intel Corporation | tinycbor.txt
+
+Data Compression Library (zlib) | 1.3.2 | Zlib | (C) 1995-2026 Jean-loup Gailly and Mark Adler | zlib.txt
+
+OpenGL Headers | Revision 27684 | MIT | Copyright (c) 2013-2014 The Khronos Group Inc. | opengl-headers.txt
+
+Anti-aliasing rasterizer from FreeType 2 |  | FTL OR GPL-2.0-only | Copyright 2000-2016 by David Turner, Robert Wilhelm, and Werner Lemberg. | grayraster.txt
+LibJPEG-turbo 3.2.0 | IJG and BSD-3-Clause | jpeg-LICENSE.txt and jpeg-README.ijg.txt

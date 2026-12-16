@@ -1,0 +1,9 @@
+(C) 2013 Riverbank Computing Limited.
+(C) 2022 The Qt Company Ltd.
+(C) TagStudio Contributors
+(c) 2011 James Robert (jiaaro), http://jiaaro.com
+(c) 2017 Blender Foundation
+(c) 2019 Edwin Yllanes
+(c) 2022 James Robert (jiaaro), http://jiaaro.com
+(c) 2022 Karl Kroening (kkroening)
+(c) TagStudio Contributors

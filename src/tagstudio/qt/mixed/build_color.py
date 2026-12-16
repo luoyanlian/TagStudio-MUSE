@@ -1,0 +1,290 @@
+# SPDX-FileCopyrightText: (c) TagStudio Contributors
+# SPDX-License-Identifier: GPL-3.0-only
+
+
+import contextlib
+from typing import override
+
+import structlog
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QColor
+from PySide6.QtWidgets import (
+    QCheckBox,
+    QColorDialog,
+    QFormLayout,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+)
+
+from tagstudio.core.library.alchemy.enums import TagColorEnum
+from tagstudio.core.library.alchemy.library import Library, slugify
+from tagstudio.core.library.alchemy.models import TagColorGroup
+from tagstudio.i18n.color_names import color_namespace_display_name
+from tagstudio.i18n.translations import Translations
+from tagstudio.qt.controllers.capsule import Capsule
+from tagstudio.qt.controllers.modal_content import ModalContent
+from tagstudio.qt.views.styles.palette import ColorType, get_tag_color
+from tagstudio.qt.views.styles.stylesheets import (
+    checkbox_style,
+    line_edit_style,
+    list_button_style,
+)
+
+logger = structlog.get_logger(__name__)
+
+
+# TODO: Split to use MVC guidelines.
+class BuildColorPanel(ModalContent):
+    on_edit = Signal(TagColorGroup)
+
+    def __init__(self, library: Library, color_group: TagColorGroup):
+        super().__init__()
+        self.lib = library
+        self.color_group: TagColorGroup = color_group
+        self.tag_color_namespace: str | None
+        self.tag_color_slug: str | None
+        self.disambiguation_id: int | None
+
+        self.known_colors: set[str]
+        self.update_known_colors()
+
+        self.setMinimumSize(340, 240)
+        self.root_layout = QVBoxLayout(self)
+        self.root_layout.setContentsMargins(6, 0, 6, 0)
+        self.root_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+
+        self.form_container = QWidget()
+        self.form_layout = QFormLayout(self.form_container)
+        self.form_layout.setLabelAlignment(Qt.AlignmentFlag.AlignRight)
+        self.form_layout.setFormAlignment(Qt.AlignmentFlag.AlignLeft)
+
+        # Preview Tag ----------------------------------------------------------
+        self.preview_widget = QWidget()
+        self.preview_layout = QVBoxLayout(self.preview_widget)
+        self.preview_layout.setStretch(1, 1)
+        self.preview_layout.setContentsMargins(0, 0, 0, 6)
+        self.preview_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.preview_button = Capsule(padded=True)
+        self.preview_button.setEnabled(False)
+        self.preview_layout.addWidget(self.preview_button)
+
+        # Name -----------------------------------------------------------------
+        self.name_title = QLabel(Translations["library_object.name"])
+        self.name_field = QLineEdit()
+        self.name_field.setMinimumHeight(24)
+        self.name_field.textChanged.connect(self.on_text_changed)
+        self.name_field.setPlaceholderText(Translations["library_object.name_required"])
+        self.form_layout.addRow(self.name_title, self.name_field)
+
+        # Slug -----------------------------------------------------------------
+        self.slug_title = QLabel(Translations["library_object.slug"])
+        self.slug_field = QLineEdit()
+        self.slug_field.setEnabled(False)
+        self.slug_field.setMinimumHeight(24)
+        self.slug_field.setPlaceholderText(Translations["library_object.slug_required"])
+        self.form_layout.addRow(self.slug_title, self.slug_field)
+
+        # Primary --------------------------------------------------------------
+        self.primary_title = QLabel(Translations["color.primary"])
+        self.primary_button = QPushButton()
+        self.primary_button.setMinimumSize(44, 22)
+        self.edit_primary_modal = QColorDialog()
+        self.primary_button.clicked.connect(self.primary_color_callback)
+        self.form_layout.addRow(self.primary_title, self.primary_button)
+
+        # Secondary ------------------------------------------------------------
+        self.secondary_widget = QWidget()
+        self.secondary_layout = QHBoxLayout(self.secondary_widget)
+        self.secondary_layout.setContentsMargins(0, 0, 0, 0)
+        self.secondary_layout.setSpacing(6)
+        self.secondary_title = QLabel(Translations["color.secondary"])
+        self.secondary_button = QPushButton()
+        self.secondary_button.setMinimumSize(44, 22)
+        self.edit_secondary_modal = QColorDialog()
+        self.secondary_button.clicked.connect(self.secondary_color_callback)
+        self.secondary_layout.addWidget(self.secondary_button)
+
+        self.secondary_reset_button = QPushButton(Translations["generic.reset"])
+        self.secondary_reset_button.clicked.connect(self.update_secondary)
+        self.secondary_layout.addWidget(self.secondary_reset_button)
+        self.secondary_layout.setStretch(0, 3)
+        self.secondary_layout.setStretch(1, 1)
+        self.form_layout.addRow(self.secondary_title, self.secondary_widget)
+
+        # Color Border ---------------------------------------------------------
+        self.border_widget = QWidget()
+        self.border_layout = QHBoxLayout(self.border_widget)
+        self.border_layout.setStretch(1, 1)
+        self.border_layout.setContentsMargins(0, 0, 0, 0)
+        self.border_layout.setSpacing(6)
+        self.border_layout.setAlignment(Qt.AlignmentFlag.AlignLeft)
+        self.border_checkbox = QCheckBox()
+        self.border_checkbox.setFixedSize(22, 22)
+        self.border_checkbox.clicked.connect(
+            lambda checked: self.update_secondary(
+                color=QColor(self.secondary_button.text())
+                if self.secondary_button.text().startswith("#")
+                else None,
+            )
+        )
+        self.border_layout.addWidget(self.border_checkbox)
+        self.border_label = QLabel(Translations["color.color_border"])
+        self.border_layout.addWidget(self.border_label)
+        self.border_checkbox.setStyleSheet(checkbox_style())
+
+        # Add Widgets to Layout ================================================
+        self.root_layout.addWidget(self.preview_widget)
+        self.root_layout.addWidget(self.form_container)
+        self.root_layout.addWidget(self.border_widget)
+
+        self.set_color(color_group or TagColorGroup("", "", Translations["color.new"], ""))
+        self.update_primary(QColor(color_group.primary))
+        self.update_secondary(None if not color_group.secondary else QColor(color_group.secondary))
+        self.on_text_changed()
+
+    def set_color(self, color_group: TagColorGroup):
+        logger.info("[BuildColorPanel] Setting Color", color=color_group)
+        self.color_group = color_group
+
+        self.preview_button.set_color_group(color_group)
+        self.name_field.setText(color_group.name)
+        self.primary_button.setText(color_group.primary)
+        self.edit_primary_modal.setCurrentColor(color_group.primary)
+        self.secondary_button.setText(
+            Translations["color.title.no_color"]
+            if not color_group.secondary
+            else str(color_group.secondary)
+        )
+        self.edit_secondary_modal.setCurrentColor(color_group.secondary or QColor(0, 0, 0, 255))
+        self.border_checkbox.setChecked(color_group.color_border)
+
+    def primary_color_callback(self) -> None:
+        initial = (
+            self.primary_button.text()
+            if self.primary_button.text().startswith("#")
+            else self.color_group.primary
+        )
+        color = self.edit_primary_modal.getColor(initial=initial)
+        if color.isValid():
+            self.update_primary(color)
+            self.preview_button.set_color_group(self.build_color()[1])
+        else:
+            logger.info("[BuildColorPanel] Primary color selection was cancelled!")
+
+    def secondary_color_callback(self) -> None:
+        initial = (
+            self.secondary_button.text()
+            if self.secondary_button.text().startswith("#")
+            else (self.color_group.secondary or QColor())
+        )
+        color = self.edit_secondary_modal.getColor(initial=initial)
+        if color.isValid():
+            self.update_secondary(color)
+            self.preview_button.set_color_group(self.build_color()[1])
+        else:
+            logger.info("[BuildColorPanel] Secondary color selection was cancelled!")
+
+    def update_primary(self, color: QColor):
+        logger.info("[BuildColorPanel] Updating Primary", primary_color=color)
+
+        hex_code = color.name().upper()
+
+        self.primary_button.setText(hex_code)
+        self.primary_button.setStyleSheet(list_button_style(color))
+        self.preview_button.set_color_group(self.build_color()[1])
+
+    def update_secondary(self, color: QColor | None = None):
+        logger.info("[BuildColorPanel] Updating Secondary", color=color)
+
+        color_ = color or QColor(get_tag_color(ColorType.PRIMARY, TagColorEnum.DEFAULT))
+        hex_code = "" if not color else color.name().upper()
+
+        self.secondary_button.setText(hex_code if color else Translations["color.title.no_color"])
+        self.secondary_button.setStyleSheet(list_button_style(color_))
+        self.preview_button.set_color_group(self.build_color()[1])
+
+    def update_known_colors(self):
+        groups = self.lib.tag_color_groups
+        colors = groups.get(self.color_group.namespace, [])
+        self.known_colors = {c.slug for c in colors}
+        with contextlib.suppress(KeyError):
+            self.known_colors.remove(self.color_group.slug)
+
+    def update_preview_text(self):
+        self.preview_button.set_text(
+            f"{self.name_field.text().strip() or Translations['color.placeholder']} "
+            f"({color_namespace_display_name(self.lib, self.color_group.namespace)})"
+        )
+
+    def no_collide(self, slug: str) -> str:
+        """Return a slug name that's verified not to collide with other known color slugs."""
+        if slug and slug in self.known_colors:
+            split_slug: list[str] = slug.rsplit("-", 1)
+            suffix: str = ""
+            if len(split_slug) > 1:
+                suffix = split_slug[1]
+
+            if suffix:
+                try:
+                    suffix_num: int = int(suffix)
+                    return self.no_collide(f"{split_slug[0]}-{suffix_num + 1}")
+                except ValueError:
+                    return self.no_collide(f"{slug}-2")
+            else:
+                return self.no_collide(f"{slug}-2")
+        return slug
+
+    def on_text_changed(self):
+        slug = self.no_collide(slugify(self.name_field.text().strip(), allow_reserved=True))
+
+        is_name_empty = not self.name_field.text().strip()
+        is_slug_empty = not slug
+        is_invalid = False
+
+        self.name_field.setStyleSheet(line_edit_style() if is_name_empty else "")
+
+        self.slug_field.setStyleSheet(line_edit_style() if is_slug_empty or is_invalid else "")
+
+        self.slug_field.setText(slug)
+        self.update_preview_text()
+
+        if self.save_button is not None:
+            self.save_button.setDisabled(is_name_empty)
+
+    def build_color(self) -> tuple[TagColorGroup, TagColorGroup]:
+        name = self.name_field.text()
+        slug = self.slug_field.text()
+        primary: str = self.primary_button.text()
+        secondary: str | None = (
+            self.secondary_button.text() if self.secondary_button.text().startswith("#") else None
+        )
+        color_border: bool = self.border_checkbox.isChecked()
+
+        new_color = TagColorGroup(
+            slug=slug,
+            namespace=self.color_group.namespace,
+            name=name,
+            primary=primary,
+            secondary=secondary,
+            color_border=color_border,
+        )
+
+        logger.info(
+            "[BuildColorPanel] Built Color",
+            slug=new_color.slug,
+            namespace=new_color.namespace,
+            name=new_color.name,
+            primary=new_color.primary,
+            secondary=new_color.secondary,
+            color_border=new_color.color_border,
+        )
+        return (self.color_group, new_color)
+
+    @override
+    def parent_post_init(self):
+        self.name_field.selectAll()
+        self.name_field.setFocus()

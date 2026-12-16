@@ -1,0 +1,157 @@
+# SPDX-FileCopyrightText: (c) TagStudio Contributors
+# SPDX-License-Identifier: GPL-3.0-only
+
+
+import contextlib
+from typing import override
+from uuid import uuid4
+
+import structlog
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtWidgets import QLabel, QLineEdit, QVBoxLayout, QWidget
+
+from tagstudio.core.constants import RESERVED_NAMESPACE_PREFIX
+from tagstudio.core.library.alchemy.library import Library, ReservedNamespaceError, slugify
+from tagstudio.core.library.alchemy.models import Namespace
+from tagstudio.i18n.translations import Translations
+from tagstudio.qt.controllers.modal_content import ModalContent
+from tagstudio.qt.views.styles.stylesheets import line_edit_style
+
+logger = structlog.get_logger(__name__)
+
+
+# TODO: Split to use MVC guidelines.
+class BuildNamespacePanel(ModalContent):
+    on_edit = Signal(Namespace)
+
+    def __init__(self, library: Library, namespace: Namespace | None = None):
+        super().__init__()
+        self.lib = library
+        self.namespace: Namespace | None = namespace
+
+        self.known_namespaces: set[str]
+        self.update_known_namespaces()
+
+        self.setMinimumSize(360, 260)
+        self.root_layout = QVBoxLayout(self)
+        self.root_layout.setContentsMargins(6, 0, 6, 0)
+        self.root_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+
+        # Name -----------------------------------------------------------------
+        self.name_widget = QWidget()
+        self.name_layout = QVBoxLayout(self.name_widget)
+        self.name_layout.setStretch(1, 1)
+        self.name_layout.setContentsMargins(0, 0, 0, 0)
+        self.name_layout.setSpacing(0)
+        self.name_layout.setAlignment(Qt.AlignmentFlag.AlignLeft)
+        self.name_title = QLabel(Translations["library_object.name"])
+        self.name_layout.addWidget(self.name_title)
+        self.name_field = QLineEdit()
+        self.name_field.setMinimumHeight(24)
+        self.name_field.textChanged.connect(self.on_text_changed)
+        self.name_field.setPlaceholderText(Translations["library_object.name_required"])
+        self.name_layout.addWidget(self.name_field)
+
+        # Slug -----------------------------------------------------------------
+        self.slug_widget = QWidget()
+        self.slug_layout = QVBoxLayout(self.slug_widget)
+        self.slug_layout.setStretch(1, 1)
+        self.slug_layout.setContentsMargins(0, 0, 0, 0)
+        self.slug_layout.setSpacing(0)
+        self.slug_layout.setAlignment(Qt.AlignmentFlag.AlignLeft)
+        self.slug_title = QLabel(Translations["library_object.slug"])
+        self.slug_layout.addWidget(self.slug_title)
+        self.slug_field = QLineEdit()
+        self.slug_field.setMinimumHeight(24)
+        self.slug_field.setEnabled(False)
+        self.slug_field.setPlaceholderText(Translations["library_object.slug_required"])
+        self.slug_layout.addWidget(self.slug_field)
+
+        # Description ----------------------------------------------------------
+        self.desc_label = QLabel(Translations["namespace.create.description"])
+        self.desc_label.setWordWrap(True)
+        self.desc_color_label = QLabel(Translations["namespace.create.description_color"])
+        self.desc_color_label.setWordWrap(True)
+
+        # Add Widgets to Layout ================================================
+        self.root_layout.addWidget(self.name_widget)
+        self.root_layout.addWidget(self.slug_widget)
+        self.root_layout.addSpacing(12)
+        self.root_layout.addWidget(self.desc_label)
+        self.root_layout.addSpacing(6)
+        self.root_layout.addWidget(self.desc_color_label)
+
+        self.set_namespace(namespace)
+
+    def set_namespace(self, namespace: Namespace | None):
+        logger.info("[BuildNamespacePanel] Setting Namespace", namespace=namespace)
+        self.namespace = namespace
+
+        if namespace:
+            self.name_field.setText(namespace.name)
+            self.slug_field.setText(namespace.namespace)
+        else:
+            self.name_field.setText(Translations["namespace.default_user_colors"])
+
+    def update_known_namespaces(self):
+        namespaces = self.lib.namespaces
+        self.known_namespaces = {n.namespace for n in namespaces}
+        if self.namespace:
+            with contextlib.suppress(KeyError):
+                self.known_namespaces.remove(self.namespace.namespace)
+
+    def on_text_changed(self):
+        slug = ""
+        try:
+            slug = self.no_collide(slugify(self.name_field.text().strip()))
+        except ReservedNamespaceError:
+            raw_name = self.name_field.text().strip().lower()
+            raw_name = raw_name.replace(RESERVED_NAMESPACE_PREFIX, str(uuid4()).split("-", 1)[0])
+            slug = self.no_collide(slugify(raw_name))
+
+        is_name_empty = not self.name_field.text().strip()
+        is_slug_empty = not slug
+        is_invalid = False
+
+        self.name_field.setStyleSheet(line_edit_style() if is_name_empty else "")
+
+        self.slug_field.setStyleSheet(line_edit_style() if is_slug_empty or is_invalid else "")
+
+        self.slug_field.setText(slug)
+
+        if self.save_button is not None:
+            self.save_button.setDisabled(is_name_empty)
+
+    def no_collide(self, slug: str) -> str:
+        """Return a slug name that's verified not to collide with other known namespace slugs."""
+        if slug and slug in self.known_namespaces:
+            split_slug: list[str] = slug.rsplit("-", 1)
+            suffix: str = ""
+            if len(split_slug) > 1:
+                suffix = split_slug[1]
+
+            if suffix:
+                try:
+                    suffix_num: int = int(suffix)
+                    return self.no_collide(f"{split_slug[0]}-{suffix_num + 1}")
+                except ValueError:
+                    return self.no_collide(f"{slug}-2")
+            else:
+                return self.no_collide(f"{slug}-2")
+        return slug
+
+    def build_namespace(self) -> Namespace:
+        name = self.name_field.text()
+        slug_raw = self.slug_field.text()
+        slug = slugify(slug_raw)
+
+        namespace = Namespace(namespace=slug, name=name)
+
+        logger.info("[BuildNamespacePanel] Built Namespace", slug=slug, name=name)
+        return namespace
+
+    @override
+    def parent_post_init(self):
+        self.setTabOrder(self.name_field, self.slug_field)
+        self.name_field.selectAll()
+        self.name_field.setFocus()
